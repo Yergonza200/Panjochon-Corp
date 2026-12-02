@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrito de compras - PanJochon</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Header / Nav -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="brand-left">Panjochon</div>
+            <nav class="nav-links">
+                <a href="pagina1.html">INICIO</a>
+                <a href="pagina2.html">CATALOGO</a>
+                <a href="pagina3.html">TIENDA</a>
+                <a href="pagina4.html">CONTACTO</a>
+                <a href="pagina5.html" class="btn btn-black btn-sm">CARRITO</a>
+                <a href="inventario.php">INVENTARIO</a>
+                <a href="acerca_de.html">ACERCA DE</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Breadcrumb & Title -->
+        <div class="cart-header">
+            <p class="breadcrumb">Inicio / Carrito de compras</p>
+            <h1 class="cart-title">Tu carrito de compras</h1>
+            <p class="cart-subtitle">Un poco de pan para cada antojo. Revisa tu pedido antes de continuar.</p>
+        </div>
+
+        <div class="cart-layout">
+            <!-- Table / Item List -->
+            <div class="cart-items-section">
+                <div class="cart-table-header">
+                    <span>Producto</span>
+                    <span class="text-center">Cantidad</span>
+                    <span class="text-right">Importe</span>
+                </div>
+
+                <!-- Lista dinámica de items del carrito -->
+                <div class="cart-items-list" id="cart-items-container">
+                    <!-- Se renderiza desde localStorage -->
+                </div>
+
+                <a href="pagina3.html" class="back-link">← Seguir comprando</a>
+            </div>
+
+            <!-- Summary Sidebar Box -->
+            <div class="cart-summary-card">
+                <h2>Resumen del pedido</h2>
+                <p class="summary-pieces-count" id="summary-pieces">0 productos - 0 piezas</p>
+                
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <span id="summary-subtotal">$0.00</span>
+                </div>
+
+                <div class="summary-total-row">
+                    <span>Total</span>
+                    <span id="summary-total">$0.00</span>
+                </div>
+
+                <button class="btn btn-black btn-full" onclick="checkoutWhatsApp()">Continuar con la compra</button>
+                <p class="summary-note">Revisa las cantidades y los productos antes de continuar con tu compra.</p>
+            </div>
+        </div>
+
+        <!-- ¿Se te antoja algo más? (Sección con las opciones) -->
+        <section class="section upsell-section">
+            <h2 class="section-title-sm">¿Se te antoja algo más?</h2>
+            <p class="section-subtitle-sm">Completa tu pedido con estos favoritos.</p>
+
+            <div class="grid-3" style="row-gap: 25px;">
+                <!-- 1. Barquillo ($5.00) -->
+                <div class="upsell-card">
+                    <img src="img/barquillo.jpg" alt="Barquillo">
+                    <div class="upsell-info">
+                        <h3>Barquillo</h3>
+                        <span>$5.00</span>
+                    </div>
+                    <button class="btn btn-outline btn-full" onclick="addItemToCart('Barquillo', 5.00, 'img/barquillo.jpg')">Agregar al carrito</button>
+                </div>
+
+                <!-- 2. Concha ($3.00) -->
+                <div class="upsell-card">
+                    <img src="img/concha.jpg" alt="Concha">
+                    <div class="upsell-info">
+                        <h3>Concha</h3>
+                        <span>$3.00</span>
+                    </div>
+                    <button class="btn btn-outline btn-full" onclick="addItemToCart('Concha', 3.00, 'img/concha.jpg')">Agregar al carrito</button>
+                </div>
+
+                <!-- 3. Dona ($6.00) -->
+                <div class="upsell-card">
+                    <img src="img/dona.jpg" alt="Dona">
+                    <div class="upsell-info">
+                        <h3>Dona</h3>
+                        <span>$6.00</span>
+                    </div>
+                    <button class="btn btn-outline btn-full" onclick="addItemToCart('Dona', 6.00, 'img/dona.jpg')">Agregar al carrito</button>
+                </div>
+
+                <!-- 4. Pambazo ($3.00) -->
+                <div class="upsell-card">
+                    <img src="img/pambazo.jpg" alt="Pambazo">
+                    <div class="upsell-info">
+                        <h3>Pambazo</h3>
+                        <span>$3.00</span>
+                    </div>
+                    <button class="btn btn-outline btn-full" onclick="addItemToCart('Pambazo', 3.00, 'img/pambazo.jpg')">Agregar al carrito</button>
+                </div>
+
+                <!-- 5. Cuernito ($4.00) -->
+                <div class="upsell-card">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=400&auto=format&fit=crop" alt="Cuernito">
+                    <div class="upsell-info">
+                        <h3>Cuernito</h3>
+                        <span>$4.00</span>
+                    </div>
+                    <button class="btn btn-outline btn-full" onclick="addItemToCart('Cuernito', 4.00, 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=200&auto=format&fit=crop')">Agregar al carrito</button>
+                </div>
+
+                <!-- 6. Corbatas ($5.00) -->
+                <div class="upsell-card">
+                    <img src="img/corbata.jpg" alt="Corbatas">
+                    <div class="upsell-info">
+                        <h3>Corbatas</h3>
+                        <span>$5.00</span>
+                    </div>
+                    <button class="btn btn-outline btn-full" onclick="addItemToCart('Corbatas', 5.00, 'img/corbata.jpg')">Agregar al carrito</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h3>PanJochon</h3>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE ACCUMULATIVE CART LOGIC -->
+    <script>
+        function getSavedCart() {
+            let cart = localStorage.getItem('panjochon_cart');
+            return cart ? JSON.parse(cart) : [];
+        }
+
+        function saveCart(cart) {
+            localStorage.setItem('panjochon_cart', JSON.stringify(cart));
+            renderCart();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCart();
+        });
+
+        function renderCart() {
+            let cart = getSavedCart();
+            let container = document.getElementById('cart-items-container');
+            container.innerHTML = '';
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="padding: 30px 0; text-align: center; color: #888;">Tu carrito está vacío. ¡Elige un pan delicioso abajo para comenzar!</p>';
+                document.getElementById('summary-subtotal').innerText = '$0.00';
+                document.getElementById('summary-total').innerText = '$0.00';
+                document.getElementById('summary-pieces').innerText = '0 productos - 0 piezas';
+                return;
+            }
+
+            let grandTotal = 0;
+            let totalPieces = 0;
+
+            cart.forEach((item, index) => {
+                let itemTotal = item.price * item.qty;
+                grandTotal += itemTotal;
+                totalPieces += item.qty;
+
+                let safeId = item.name.toLowerCase().replace(/\s+/g, '');
+                let itemHtml = `
+                    <div class="cart-item" data-price="${item.price.toFixed(2)}" id="item-${safeId}">
+                        <div class="item-product">
+                            <img src="${item.imgUrl}" alt="${item.name}" class="item-thumb">
+                            <div class="item-details">
+                                <h3>${item.name}</h3>
+                                <p>$${item.price.toFixed(2)} / pieza</p>
+                                <button class="btn-remove" onclick="removeItem(${index})">🗑 Quitar</button>
+                            </div>
+                        </div>
+                        <div class="item-quantity">
+                            <button class="qty-btn" onclick="updateQty(${index}, -1)">-</button>
+                            <span class="qty-val">${item.qty}</span>
+                            <button class="qty-btn" onclick="updateQty(${index}, 1)">+</button>
+                        </div>
+                        <div class="item-total">$${itemTotal.toFixed(2)}</div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', itemHtml);
+            });
+
+            document.getElementById('summary-subtotal').innerText = '$' + grandTotal.toFixed(2);
+            document.getElementById('summary-total').innerText = '$' + grandTotal.toFixed(2);
+            document.getElementById('summary-pieces').innerText = cart.length + ' productos - ' + totalPieces + ' piezas';
+        }
+
+        function addItemToCart(name, price, imgUrl) {
+            let cart = getSavedCart();
+            let existingIndex = cart.findIndex(item => item.name.toLowerCase() === name.toLowerCase());
+
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({ name: name, price: price, imgUrl: imgUrl, qty: 1 });
+            }
+
+            saveCart(cart);
+        }
+
+        function updateQty(index, change) {
+            let cart = getSavedCart();
+            if (cart[index]) {
+                cart[index].qty += change;
+                if (cart[index].qty <= 0) {
+                    cart.splice(index, 1);
+                }
+                saveCart(cart);
+            }
+        }
+
+        function removeItem(index) {
+            let cart = getSavedCart();
+            if (cart[index]) {
+                cart.splice(index, 1);
+                saveCart(cart);
+            }
+        }
+
+        function checkoutWhatsApp() {
+            let cart = getSavedCart();
+            if (cart.length === 0) {
+                alert('Tu carrito está vacío. Agrega al menos un pan para continuar.');
+                return;
+            }
+            alert('¡Gracias por tu pedido en PanJochon! Te redirigiremos a WhatsApp para finalizar tu entrega.');
+        }
+    </script>
+</body>
+</html>

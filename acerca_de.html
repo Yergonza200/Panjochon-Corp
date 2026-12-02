@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acerca de - PanJochon</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .contenedor-equipo {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+        }
+        .grid-integrantes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+        @media (max-width: 768px) {
+            .grid-integrantes {
+                grid-template-columns: 1fr;
+            }
+        }
+        .tarjeta-integrante {
+            background: #ffffff;
+            color: #111111;
+            padding: 25px 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            transition: transform 0.2s ease;
+        }
+        .tarjeta-integrante:hover {
+            transform: translateY(-5px);
+        }
+        .tarjeta-integrante img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+            border: 3px solid #00FF66;
+        }
+        .rol {
+            color: #059669;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+        .matricula {
+            font-weight: 600;
+            color: #4b5563;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Nav idéntico a pagina1.html -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="brand-left">Order Flow</div>
+            <div class="logo-center">
+                <a href="pagina1.html" class="logo-box">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00FF66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                        <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                        <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                        <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                        <circle cx="9" cy="10" r="1" fill="#00FF66"></circle>
+                        <circle cx="15" cy="10" r="1" fill="#00FF66"></circle>
+                        <path d="M9 15c1.5 1 4.5 1 6 0"></path>
+                    </svg>
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="pagina1.html">INICIO</a>
+                <a href="pagina2.html">CATALOGO</a>
+                <a href="pagina3.html">TIENDA</a>
+                <a href="pagina4.html">CONTACTO</a>
+                <a href="pagina5.html">CARRITO</a>
+                <a href="inventario.php">INVENTARIO</a>
+                <a href="acerca_de.html" class="active">ACERCA DE</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor-equipo">
+        <h1>Acerca del Proyecto y Desarrolladores</h1>
+        <p>Este sitio web fue desarrollado para el Proyecto Integrador con el objetivo de digitalizar el catálogo, pedidos y el control de inventario de <strong>PanJochón</strong>.</p>
+
+        <div class="grid-integrantes">
+            <!-- Integrante 1 -->
+            <div class="tarjeta-integrante">
+                <img src="img/jesusito.jpg" alt="Foto Integrante 1">
+                <h3>Oscar Bernardo Cruz</h3>
+                <span class="rol">Desarrollador Frontend & Diseño UI</span>
+                <p class="matricula">Matrícula: 24330051420733</p>
+                <p>Encargado de nada</p>
+            </div>
+
+            <!-- Integrante 2 -->
+            <div class="tarjeta-integrante">
+                <img src="img/karely.jpg" alt="Foto Integrante 2">
+                <h3>Yerik Atzel Gonzalez Torres</h3>
+                <span class="rol">Desarrollador Backend & Base de Datos</span>
+                <p class="matricula">Matrícula: 24330051420747</p>
+                <p>Encargado de la conexión PHP, administración en MySQL y sistema CRUD de inventario.</p>
+            </div>
+
+            <!-- Integrante 3 -->
+            <div class="tarjeta-integrante">
+                <img src="img/neymar.webp" alt="Foto Integrante 3">
+                <h3>Omar Gonzalez Figueroa</h3>
+                <span class="rol">Documentación, Pruebas & Contenido</span>
+                <p class="matricula">Matrícula: 24330051420745</p>
+                <p>Encargado de documento sobre descripcion del proyecto</p>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
