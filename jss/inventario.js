@@ -1,5 +1,5 @@
 // 1. Pega aquí tus credenciales de Supabase (Project Settings -> API)
-const SUPABASE_URL = '[https://kazmqdbncstlnndhyczy.supabase.co](https://kazmqdbncstlnndhyczy.supabase.co)';
+const SUPABASE_URL = 'https://kazmqdbncstlnndhyczy.supabase.co';
 const SUPABASE_ANON_KEY = 'sb_publishable_VFAeCiJtcdVDnXvzs9ai4g_zClFIHgW';
 
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
