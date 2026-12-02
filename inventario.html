@@ -1,1 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario - PanJochon</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Librería oficial de Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        .contenedor-crud { max-width: 1000px; margin: 30px auto; padding: 25px; background: #fff; color: #111; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.15); }
+        .form-crud { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 25px; }
+        .form-crud input, .form-crud select { padding: 10px; border: 1px solid #ccc; border-radius: 5px; font-family: inherit; }
+        .btn-crud { padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; color: white; text-decoration: none; display: inline-block; }
+        .btn-guardar { background-color: #d97706; }
+        .btn-editar { background-color: #2563eb; font-size: 0.9em; padding: 6px 10px; }
+        .btn-eliminar { background-color: #dc2626; font-size: 0.9em; padding: 6px 10px; }
+        .btn-cancelar { background-color: #6b7280; display: none; }
+        table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #f3f4f6; }
+    </style>
+</head>
+<body>
 
+    <header class="header">
+        <div class="nav-container">
+            <div class="brand-left">Order Flow</div>
+            <div class="logo-center">
+                <a href="pagina1.html" class="logo-box">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#00FF66" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 7V5a2 2 0 0 1 2-2h2"></path>
+                        <path d="M17 3h2a2 2 0 0 1 2 2v2"></path>
+                        <path d="M21 17v2a2 2 0 0 1-2 2h-2"></path>
+                        <path d="M7 21H5a2 2 0 0 1-2-2v-2"></path>
+                        <circle cx="9" cy="10" r="1" fill="#00FF66"></circle>
+                        <circle cx="15" cy="10" r="1" fill="#00FF66"></circle>
+                        <path d="M9 15c1.5 1 4.5 1 6 0"></path>
+                    </svg>
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="pagina1.html">INICIO</a>
+                <a href="pagina2.html">CATALOGO</a>
+                <a href="pagina3.html">TIENDA</a>
+                <a href="pagina4.html">CONTACTO</a>
+                <a href="pagina5.html">CARRITO</a>
+                <a href="inventario.html" class="active">INVENTARIO</a>
+                <a href="acerca_de.html">ACERCA DE</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="contenedor-crud">
+        <h1>Control de Inventario - PanJochón</h1>
+        <p>Conectado en tiempo real con Supabase (PostgreSQL).</p>
+
+        <form id="form-inventario" class="form-crud">
+            <input type="hidden" id="producto-id">
+            
+            <input type="text" id="nombre_pan" placeholder="Nombre del pan (ej. Concha)" required>
+            
+            <select id="categoria" required>
+                <option value="">Selecciona categoría...</option>
+                <option value="Pan Dulce">Pan Dulce</option>
+                <option value="Pan Salado">Pan Salado</option>
+                <option value="Especialidad">Especialidad</option>
+            </select>
+
+            <input type="number" step="0.50" id="precio" placeholder="Precio ($)" required>
+            <input type="number" id="stock" placeholder="Cantidad disponible" required>
+
+            <button type="submit" id="btn-submit" class="btn-crud btn-guardar">Agregar al Inventario</button>
+            <button type="button" id="btn-cancelar" class="btn-crud btn-cancelar">Cancelar</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Producto</th>
+                    <th>Categoría</th>
+                    <th>Precio</th>
+                    <th>Stock</th>
+                    <th>Última Actualización</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody id="tabla-inventario">
+                <tr><td colspan="7">Cargando inventario desde Supabase...</td></tr>
+            </tbody>
+        </table>
+    </main>
+
+    <script src="jss/inventario.js"></script>
+</body>
+</html>
